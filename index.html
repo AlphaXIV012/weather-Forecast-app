@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="search-screen" class="screen">
+            <h1 class="app-title">Weather<br>Forecast</h1>
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="Enter a city name..." autocomplete="off">
+                <button id="search-btn">🔍</button>
+            </div>
+            <p id="error-msg" class="error hidden">City not found. Please try again.</p>
+        </div>
+
+        <div id="results-screen" class="screen hidden">
+            
+            <button id="back-btn" class="back-btn">← Back to Search</button>
+
+            <div class="weather-card">
+                <div class="location-info">
+                    <h2 id="city-name">Loading...</h2>
+                    <p id="current-desc">--</p>
+                </div>
+
+                <div class="weather-graphic">
+                    <div class="blob shape-london"></div>
+                    <span id="current-icon" class="main-icon">⛅</span>
+                </div>
+
+                <div class="temperature-section">
+                    <div id="current-temp" class="temp-main">--°</div>
+                </div>
+            </div>
+
+            <h3 class="forecast-title">5-Day Forecast</h3>
+            <div class="forecast-container" id="forecast-container">
+                </div>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

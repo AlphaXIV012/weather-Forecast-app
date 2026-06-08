@@ -1,0 +1,210 @@
+/* --- Base Reset & Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    background-color: #e6e6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: transparent;
+}
+
+/* --- Screen Toggling --- */
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Search Screen --- */
+.app-title {
+    font-size: 2.5rem;
+    color: #1a1a3a;
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.2;
+}
+
+.search-box {
+    display: flex;
+    width: 100%;
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border-radius: 15px;
+}
+
+.search-box button {
+    background: #48cae4;
+    border: none;
+    width: 50px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+}
+
+.search-box button:hover {
+    background: #00b4d8;
+}
+
+.error {
+    color: #ff4d4d;
+    margin-top: 15px;
+    font-weight: 700;
+}
+
+/* --- Results Screen Controls --- */
+.back-btn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: #1a1a3a;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    padding: 5px 0;
+}
+
+/* --- Main Weather Card --- */
+.weather-card {
+    background-color: #ffffff;
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.location-info h2 {
+    color: #1a1a3a;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.location-info p {
+    color: #8e8e8e;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.weather-graphic {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.blob {
+    width: 160px;
+    height: 160px;
+    background-color: #48cae4;
+    position: absolute;
+    z-index: 1;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+}
+
+.main-icon {
+    font-size: 100px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.1));
+}
+
+.temperature-section {
+    margin-top: 10px;
+}
+
+.temp-main {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #1a1a3a;
+}
+
+/* --- 5-Day Forecast --- */
+.forecast-title {
+    align-self: flex-start;
+    color: #1a1a3a;
+    margin-bottom: 15px;
+}
+
+.forecast-container {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+/* Hide scrollbar for a cleaner look */
+.forecast-container::-webkit-scrollbar {
+    display: none;
+}
+
+.forecast-day {
+    background: white;
+    min-width: 80px;
+    padding: 15px 10px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.forecast-day .day-name {
+    font-size: 0.9rem;
+    color: #8e8e8e;
+    font-weight: 700;
+}
+
+.forecast-day .forecast-icon {
+    font-size: 1.8rem;
+}
+
+.forecast-day .forecast-temp {
+    font-weight: 800;
+    color: #1a1a3a;
+}
